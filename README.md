@@ -2,6 +2,8 @@ CAUTION: Do not use a printed bushing where a failure can drop a door, gate, or 
 
 # hinge-bushing-generator
 
+[![ci](https://github.com/andrew-myers-collab/hinge-bushing-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/hinge-bushing-generator/actions/workflows/ci.yml)
+
 ## Problem
 
 A worn or sagging hinge often needs a small bushing. A printed bushing comes out too tight or too loose, because each plastic shrinks by a different amount and each printer prints holes undersize. This project makes a flanged hinge bushing, with an optional tilted bore, from a few caliper measurements. It applies a per-material shrink and hole compensation, and it makes a fit test coupon so you can measure the real fit before you print the bushing. OpenSCAD makes the shapes; `hbg.py` (standard library only) does the checks and the math.
@@ -36,7 +38,9 @@ Coupon results: pin clearance 0.15 mm (pin_fit 0.15), knuckle interference 0.10 
 
 ## Sample renders from CI
 
-Pending CI. The `render` job in `.github/workflows/ci.yml` uploads `out/` as an artifact.
+The `render` job in `.github/workflows/ci.yml` builds the models with OpenSCAD and uploads `out/` as an artifact.
+In the first run on GitHub Actions (2026-12-04) the job passed: 10 STL files and 5 PNG files for the presets
+HB-ABS-5, HB-ASA-10, HB-PA12-6, HB-PETG-8, and HB-PLA-6. No part was printed or fit tested.
 
 ## Parameters
 
