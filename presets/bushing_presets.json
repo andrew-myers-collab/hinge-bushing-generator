@@ -1,0 +1,50 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "HB-ABS-5": {
+      "bore_d": "5.4999",
+      "outer_d": "8.1063",
+      "length": "16.064",
+      "flange_d": "0",
+      "flange_t": "1.004",
+      "tilt_deg": "0",
+      "fn": "48"
+    },
+    "HB-ASA-10": {
+      "bore_d": "10.5353",
+      "outer_d": "16.1463",
+      "length": "24.096",
+      "flange_d": "22.132",
+      "flange_t": "2.008",
+      "tilt_deg": "4",
+      "fn": "48"
+    },
+    "HB-PA12-6": {
+      "bore_d": "6.7442",
+      "outer_d": "10.1706",
+      "length": "20.12",
+      "flange_d": "14.168",
+      "flange_t": "1.509",
+      "tilt_deg": "0",
+      "fn": "48"
+    },
+    "HB-PETG-8": {
+      "bore_d": "8.4935",
+      "outer_d": "12.0861",
+      "length": "24.048",
+      "flange_d": "17.051",
+      "flange_t": "1.503",
+      "tilt_deg": "0",
+      "fn": "48"
+    },
+    "HB-PLA-6": {
+      "bore_d": "6.4266",
+      "outer_d": "10.0701",
+      "length": "20.02",
+      "flange_d": "14.028",
+      "flange_t": "1.5015",
+      "tilt_deg": "2",
+      "fn": "48"
+    }
+  }
+}

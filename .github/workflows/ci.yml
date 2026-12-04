@@ -1,0 +1,58 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python --version
+      - name: Tests
+        run: python -m unittest discover -s tests -t .
+      - name: Demo
+        shell: bash
+        run: python hbg.py presets && python hbg.py compute presets/HB-PLA-6.json && python hbg.py fit samples/coupon_results_ok.csv
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash  # bash -eo pipefail, so a failed render fails the step
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenSCAD
+        run: sudo apt-get update && sudo apt-get install -y openscad xvfb
+      - run: openscad --version
+      - name: Render presets and coupons
+        run: xvfb-run -a python hbg.py render 2>&1 | tee render-log.txt
+      - name: Fail if anything is missing
+        run: |
+          ls -la out
+          test "$(ls out/*.stl | wc -l)" -eq 10
+          test "$(ls out/*.png | wc -l)" -eq 5
+          for p in HB-PLA-6 HB-PETG-8 HB-ABS-5 HB-ASA-10 HB-PA12-6; do
+            test -s "out/${p}.stl"; test -s "out/coupon_${p}.stl"; test -s "out/${p}_iso.png"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renders
+          path: |
+            out/
+            render-log.txt

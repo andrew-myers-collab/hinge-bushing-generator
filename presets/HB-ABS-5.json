@@ -1,0 +1,13 @@
+{
+  "pin_diameter": 5.0,
+  "knuckle_bore": 8.0,
+  "length": 16,
+  "flange_diameter": 0,
+  "flange_thickness": 1.0,
+  "tilt_deg": 0.0,
+  "pin_fit": "running",
+  "knuckle_fit": "press",
+  "material": "ABS",
+  "fn": 48,
+  "line_width": 0.45
+}

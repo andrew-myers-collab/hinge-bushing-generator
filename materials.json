@@ -1,0 +1,33 @@
+{
+  "_note": "Demo defaults, not measured data. Replace them with your own coupon results.",
+  "PLA": {
+    "shrink_xy_pct": 0.2,
+    "shrink_z_pct": 0.1,
+    "hole_offset": 0.15,
+    "outer_offset": 0.05
+  },
+  "PETG": {
+    "shrink_xy_pct": 0.3,
+    "shrink_z_pct": 0.2,
+    "hole_offset": 0.2,
+    "outer_offset": 0.05
+  },
+  "ABS": {
+    "shrink_xy_pct": 0.7,
+    "shrink_z_pct": 0.4,
+    "hole_offset": 0.2,
+    "outer_offset": 0.05
+  },
+  "ASA": {
+    "shrink_xy_pct": 0.6,
+    "shrink_z_pct": 0.4,
+    "hole_offset": 0.2,
+    "outer_offset": 0.05
+  },
+  "PA12": {
+    "shrink_xy_pct": 1.2,
+    "shrink_z_pct": 0.6,
+    "hole_offset": 0.25,
+    "outer_offset": 0.05
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "pin_diameter": 9.0,
+  "knuckle_bore": 10.0,
+  "length": 20,
+  "flange_diameter": 14,
+  "flange_thickness": 1.5,
+  "tilt_deg": 0.0,
+  "pin_fit": "running",
+  "knuckle_fit": "press",
+  "material": "PLA",
+  "fn": 48,
+  "line_width": 0.45
+}
